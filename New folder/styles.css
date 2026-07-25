@@ -74,7 +74,9 @@ th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #e5e7eb; 
 .cashier-panel { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
 .cashier-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
 .cashier-form .barcode-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
 .cashier-form input { flex: 1; min-width: 220px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+.cashier-form select { flex: 1; min-width: 220px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
 .cashier-form button, .sale-actions button, .receipt-card button { border: none; background: var(--accent); color: #fff; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
 .cashier-summary { display: grid; gap: 10px; margin-bottom: 16px; }
 .summary-card { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 10px; padding: 12px; }

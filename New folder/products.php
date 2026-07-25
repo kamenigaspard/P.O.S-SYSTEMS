@@ -27,10 +27,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'delete' && isset($_POST['id'])) {
         $id = (int) $_POST['id'];
         if (delete_product($id)) {
-            $message = 'Product deleted successfully.';
+         echo '<script>alert("Product deleted successfully.");</script>';
             $products = get_products();
         } else {
             $message = 'Failed to delete product.';
+         
         }
     } else {
         $name = trim($_POST['name'] ?? '');
@@ -41,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $description = trim($_POST['description'] ?? '');
 
         if ($name === '' || $category === '') {
-            $message = 'Product name and category are required.';
+            echo '<script>alert("Please fill in all required fields.");</script>';
         } else {
             if ($action === 'edit' && isset($_POST['id'])) {
                 $id = (int) $_POST['id'];
@@ -115,11 +116,16 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
             <?php endif; ?>
 
             <input type="text" name="name" placeholder="Product name" required value="<?php echo htmlspecialchars($editingProduct['name'] ?? ''); ?>" />
-            <input type="text" name="category" placeholder="Category" required value="<?php echo htmlspecialchars($editingProduct['category'] ?? ''); ?>" />
-            <input type="number" step="0.01" name="price" placeholder="Price" required value="<?php echo htmlspecialchars((string) ($editingProduct['price'] ?? '')); ?>" /><b>XAF</b>
+            <input type="number" name="barcode" placeholder="Barcode" required value="<?php echo htmlspecialchars((string) ($editingProduct['barcode'] ?? '')); ?>" />
+            <select name="category" id="category" required>
+              <option value="">Select Category</option>
+              <option value="Electronics" <?php echo ($editingProduct['category'] ?? '') === 'Electronics' ? 'selected' : ''; ?>>Electronics</option>
+              <option value="Clothing" <?php echo ($editingProduct['category'] ?? '') === 'Clothing' ? 'selected' : ''; ?>>Clothing</option>
+              <option value="Groceries" <?php echo ($editingProduct['category'] ?? '') === 'Groceries' ? 'selected' : ''; ?>>Groceries</option>
+            </select>
             <input type="number" name="stock" placeholder="Stock" required value="<?php echo htmlspecialchars((string) ($editingProduct['stock'] ?? '')); ?>" />
             <textarea name="description" placeholder="Description"><?php echo htmlspecialchars($editingProduct['description'] ?? ''); ?></textarea>
-            <input type="number" name="barcode" placeholder="Barcode" required value="<?php echo htmlspecialchars((string) ($editingProduct['barcode'] ?? '')); ?>" />
+            <input type="number" step="0.01" name="price" placeholder="Price" required value="<?php echo htmlspecialchars((string) ($editingProduct['price'] ?? '')); ?>" /><b>XAF</b>
             <button type="submit"><?php echo $mode === 'edit' ? 'Update Product' : 'Add Product'; ?></button>
           </form>
         </section>
